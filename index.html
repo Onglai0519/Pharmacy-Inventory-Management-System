@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Pharmacy Inventory - Login</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <link rel="stylesheet" href="style.css" />
+  <style>
+    .login-form { display: none; margin-top: 20px; flex-direction: column; gap: 1rem; align-items: center; }
+    .register-link {
+      margin-top: 1rem;
+      font-size: 0.95rem;
+    }
+    .register-link a {
+      color: var(--primary);
+      text-decoration: underline;
+    }
+  </style>
+  <script>
+    window.onload = function () {
+      setTimeout(function () {
+        document.querySelector(".welcome").style.display = "none";
+        document.querySelector(".login-form").style.display = "flex";
+      }, 2500);
+    };
+  </script>
+</head>
+<body>
+  <main>
+    <section class="container" aria-label="Login Section">
+      <img src="icons/pharmacy_logo.png" alt="Pharmacy Sign" class="dashboard-logo" style="max-width: 200px; margin-bottom: 1rem;" />
+      <div class="welcome" aria-live="polite">
+        <h1>Welcome to <span style="color:var(--primary)">Pharmacy Inventory System</span></h1>
+        <p>Manage stock, monitor expiry dates, and ensure availability.</p>
+        <p style="color:var(--primary-dark)">Redirecting to login...</p>
+      </div>
+      <form class="login-form" action="login.php" method="post">
+        <h2 style="margin-bottom:0.5rem;">Please Login</h2>
+        <input type="text" name="username" placeholder="Enter Username" required aria-label="Username" />
+        <input type="password" name="password" placeholder="Enter Password" required aria-label="Password" />
+        <button type="submit">Login</button>
+        <div class="register-link">
+          Don't have an account?
+          <a href="register.php">Register here</a>
+        </div>
+      </form>
+    </section>
+  </main>
+  <footer style="margin:2rem auto 1rem auto; text-align:center; color:var(--muted); font-size:0.97rem;">
+    &copy; <span id="year"></span> Pharmacy Inventory System. All rights reserved.
+  </footer>
+  <script>
+    document.getElementById('year').textContent = new Date().getFullYear();
+  </script>
+</body>
+</html>

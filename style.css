@@ -1,0 +1,303 @@
+:root {
+  --primary: #009688;
+  --primary-dark: #00796b;
+  --accent: #43a047;
+  --danger: #d32f2f;
+  --warning: #ffa000;
+  --background: #f4f8fb;
+  --card-bg: #fff;
+  --border: #e0e0e0;
+  --text: #222;
+  --muted: #757575;
+  --radius: 14px;
+  --shadow: 0 4px 24px rgba(0,0,0,0.10);
+  --transition: 0.2s cubic-bezier(.4,0,.2,1);
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: 'Segoe UI', 'Roboto', 'Helvetica Neue', Arial, sans-serif;
+}
+
+body {
+  background: linear-gradient(120deg, #e0f7fa 0%, #f4f8fb 100%);
+  min-height: 100vh;
+  color: var(--text);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-start;
+}
+
+.container, .dashboard-container {
+  background: var(--card-bg);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+  padding: 2.5rem 2rem;
+  margin: 2.5rem auto;
+  width: 100%;
+  max-width: 420px;
+  text-align: center;
+  position: relative;
+}
+
+.dashboard-container {
+  max-width: 1100px;
+  padding: 2.5rem 2.5rem 2rem 2.5rem;
+}
+
+.logo, .dashboard-logo {
+  width: 90px;
+  margin-bottom: 1.2rem;
+  border-radius: 50%;
+  box-shadow: 0 2px 8px rgba(0,150,136,0.08);
+}
+
+h1, h2, h3 {
+  color: var(--primary-dark);
+  margin-bottom: 1.2rem;
+  font-weight: 700;
+}
+
+p, label {
+  color: var(--muted);
+  margin-bottom: 0.7rem;
+  font-size: 1rem;
+}
+
+/* --- Forms --- */
+form {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+input, select, button, textarea {
+  font-size: 1rem;
+  border-radius: 7px;
+  border: 1px solid var(--border);
+  padding: 0.85rem 1rem;
+  transition: border-color var(--transition), box-shadow var(--transition);
+}
+input:focus, select:focus, textarea:focus {
+  border-color: var(--primary);
+  outline: none;
+  box-shadow: 0 0 0 2px #b2dfdb55;
+}
+button, .btn, .dashboard-buttons a {
+  background: var(--primary);
+  color: #fff;
+  border: none;
+  border-radius: 7px;
+  padding: 0.85rem 1.5rem;
+  font-weight: 600;
+  font-size: 1rem;
+  cursor: pointer;
+  margin-top: 0.5rem;
+  transition: background var(--transition), box-shadow var(--transition), transform var(--transition);
+  box-shadow: 0 2px 8px rgba(0,150,136,0.08);
+  text-decoration: none;
+  display: inline-block;
+}
+button:hover, .btn:hover, .dashboard-buttons a:hover {
+  background: var(--primary-dark);
+  transform: translateY(-2px) scale(1.03);
+}
+.btn.danger, .dashboard-buttons a.logout {
+  background: var(--danger);
+}
+.btn.danger:hover, .dashboard-buttons a.logout:hover {
+  background: #b71c1c;
+}
+.btn.accent, .dashboard-buttons a.chart {
+  background: var(--accent);
+}
+.btn.accent:hover, .dashboard-buttons a.chart:hover {
+  background: #2e7031;
+}
+.btn.warning {
+  background: var(--warning);
+  color: #fff;
+}
+.btn.warning:hover {
+  background: #ff6f00;
+}
+
+/* --- Table --- */
+.dashboard-table {
+  width: 100%;
+  border-collapse: separate;
+  border-spacing: 0;
+  margin-top: 1.5rem;
+  background: var(--card-bg);
+  border-radius: var(--radius);
+  overflow: hidden;
+  box-shadow: 0 2px 8px rgba(0,150,136,0.05);
+}
+.dashboard-table th, .dashboard-table td {
+  padding: 1rem 0.7rem;
+  border-bottom: 1px solid var(--border);
+  text-align: left;
+}
+.dashboard-table th {
+  background: var(--primary);
+  color: #fff;
+  font-weight: 600;
+  font-size: 1.05rem;
+}
+.dashboard-table tr:last-child td {
+  border-bottom: none;
+}
+.dashboard-table td {
+  background: #f7fafc;
+  color: var(--text);
+}
+.dashboard-table td:last-child {
+  text-align: center;
+}
+.dashboard-table a {
+  margin: 0 0.3rem;
+  font-size: 1.2rem;
+  color: var(--primary-dark);
+  transition: color var(--transition);
+}
+.dashboard-table a:hover {
+  color: var(--danger);
+}
+
+/* --- Alerts & Messages --- */
+.alert, .success, .error {
+  padding: 1rem 1.2rem;
+  border-radius: 7px;
+  margin-bottom: 1.2rem;
+  font-weight: 500;
+  font-size: 1rem;
+  text-align: left;
+}
+.success {
+  background: #e0f2f1;
+  color: var(--primary-dark);
+  border: 1px solid #b2dfdb;
+}
+.error {
+  background: #ffebee;
+  color: var(--danger);
+  border: 1px solid #ffcdd2;
+}
+
+/* --- Dashboard Buttons --- */
+.dashboard-buttons {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.7rem;
+  margin-bottom: 1.5rem;
+}
+.dashboard-buttons a {
+  min-width: 120px;
+  text-align: center;
+}
+
+/* --- Welcome Animation --- */
+.welcome {
+  animation: fadeIn 1.2s cubic-bezier(.4,0,.2,1) forwards;
+  margin-bottom: 2rem;
+}
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(30px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+/* --- Responsive Design --- */
+@media (max-width: 700px) {
+  .dashboard-container, .container {
+    max-width: 98vw;
+    padding: 1.2rem 0.5rem;
+  }
+  .dashboard-table th, .dashboard-table td {
+    padding: 0.7rem 0.3rem;
+    font-size: 0.97rem;
+  }
+  .dashboard-buttons a {
+    min-width: 90px;
+    font-size: 0.97rem;
+    padding: 0.7rem 0.7rem;
+  }
+}
+
+@media (max-width: 500px) {
+  .dashboard-container, .container {
+    padding: 0.7rem 0.2rem;
+  }
+  h1, h2, h3 {
+    font-size: 1.2rem;
+  }
+}
+
+/* --- Custom Scrollbar --- */
+::-webkit-scrollbar {
+  width: 8px;
+  background: #e0f2f1;
+}
+::-webkit-scrollbar-thumb {
+  background: #b2dfdb;
+  border-radius: 8px;
+}
+
+.back-link {
+  display: inline-block;
+  margin: 20px;
+  font-size: 16px;
+  color: #007bff;
+  text-decoration: none;
+  font-weight: 500;
+  transition: color 0.2s;
+}
+
+.back-link i {
+  margin-right: 6px;
+}
+
+.back-link:hover {
+  color: #0056b3;
+}
+
+.expired { background-color: #ffe0e0; }
+.expiring-soon { background-color: #fff3cd; }
+
+body {
+  font-family: Arial, sans-serif;
+  background: #e0f7fa;
+  padding: 2rem;
+  max-width: 1200px;
+  margin: auto;
+}
+.section {
+  background: #ffffff;
+  border-left: 6px solid #009688;
+  padding: 1rem 1.5rem;
+  margin-bottom: 1.5rem;
+  border-radius: 8px;
+}
+ul {
+  list-style: none;
+  padding-left: 0;
+  margin: 0.5rem 0 0 0;
+}
+li {
+  margin-bottom: 0.4rem;
+  font-size: 1.05rem;
+}
+.btn {
+  display: inline-block;
+  margin-top: 2rem;
+  padding: 0.6rem 1.2rem;
+  background-color: #00796b;
+  color: white;
+  text-decoration: none;
+  border-radius: 5px;
+}
+.btn:hover {
+  background-color: #004d40;
+}
